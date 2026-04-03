@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Veltrix — Software Engineering That Ships</title>
+<meta name="description" content="Veltrix is a software engineering firm for companies that can't afford to wait. Custom web apps, cloud architecture, mobile, AI integrations, and DevOps."/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#08080d;--white:#f4f3ef;--accent:#c8f53e;--accent-dim:rgba(200,245,62,0.12);
+  --mid:#131318;--card:#0f0f15;--border:rgba(255,255,255,0.07);
+  --muted:rgba(244,243,239,0.45);--muted2:rgba(244,243,239,0.25);
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Syne',sans-serif}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 4rem;background:rgba(8,8,13,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.logo{font-size:1.45rem;font-weight:800;letter-spacing:-0.04em;color:var(--white)}
+.logo em{color:var(--accent);font-style:normal}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.875rem;transition:color 0.2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--accent);color:var(--black);font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:0.04em;padding:0.6rem 1.4rem;border-radius:2rem;border:none;cursor:pointer;transition:opacity 0.2s,transform 0.15s}
+.nav-cta:hover{opacity:0.88;transform:scale(1.03)}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:10rem 4rem 6rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 55% 55% at 75% 35%,rgba(200,245,62,0.06) 0%,transparent 70%),radial-gradient(ellipse 35% 50% at 15% 85%,rgba(200,245,62,0.035) 0%,transparent 60%)}
+.grid-bg{position:absolute;inset:0;z-index:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 0%,transparent 100%)}
+.hero-tag{display:inline-flex;align-items:center;gap:0.5rem;background:var(--accent-dim);border:1px solid rgba(200,245,62,0.2);color:var(--accent);font-size:0.75rem;font-weight:500;letter-spacing:0.08em;padding:0.35rem 1rem;border-radius:2rem;margin-bottom:2rem;width:fit-content;position:relative;z-index:1}
+.pulse{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.35;transform:scale(1.4)}}
+h1{font-size:clamp(2.8rem,6.5vw,6rem);font-weight:800;line-height:1.0;letter-spacing:-0.04em;max-width:16ch;position:relative;z-index:1;animation:fadeUp 0.7s ease both}
+h1 .hl{color:var(--accent)}
+.hero-sub{margin-top:1.75rem;font-size:1.1rem;color:var(--muted);max-width:48ch;line-height:1.75;position:relative;z-index:1;animation:fadeUp 0.7s 0.12s ease both}
+.hero-actions{display:flex;gap:1rem;margin-top:2.25rem;position:relative;z-index:1;animation:fadeUp 0.7s 0.24s ease both;flex-wrap:wrap}
+.btn-p{background:var(--accent);color:var(--black);font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;padding:0.85rem 2rem;border-radius:2rem;border:none;cursor:pointer;transition:opacity 0.2s,transform 0.15s}
+.btn-p:hover{opacity:0.88;transform:translateY(-2px)}
+.btn-s{background:transparent;color:var(--white);font-family:'Syne',sans-serif;font-weight:600;font-size:0.9rem;padding:0.85rem 2rem;border-radius:2rem;border:1px solid var(--border);cursor:pointer;transition:border-color 0.2s,transform 0.15s}
+.btn-s:hover{border-color:rgba(255,255,255,0.25);transform:translateY(-2px)}
+
+.social-mini{display:flex;align-items:center;gap:1rem;margin-top:2.5rem;position:relative;z-index:1;animation:fadeUp 0.7s 0.36s ease both}
+.avatars{display:flex}
+.av{width:34px;height:34px;border-radius:50%;border:2px solid var(--black);margin-left:-10px;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;color:var(--white)}
+.av:first-child{margin-left:0}
+.av.a1{background:#2d4a3e}.av.a2{background:#3a2d4a}.av.a3{background:#4a3a2d}.av.a4{background:#2d3a4a}.av.a5{background:#4a2d3a}
+.social-mini-text{font-size:0.82rem;color:var(--muted);line-height:1.4}
+.social-mini-text strong{color:var(--white);font-weight:500}
+.stars-sm{color:var(--accent);font-size:0.75rem;letter-spacing:0.05em}
+
+.hero-stats{display:flex;gap:0;margin-top:4.5rem;position:relative;z-index:1;animation:fadeUp 0.7s 0.48s ease both;border:1px solid var(--border);border-radius:1rem;overflow:hidden;width:fit-content}
+.stat{padding:1.5rem 2.5rem;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--white)}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:0.78rem;color:var(--muted);margin-top:0.2rem}
+
+.marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0.9rem 0;overflow:hidden;background:rgba(255,255,255,0.015)}
+.marquee-inner{display:flex;gap:0;white-space:nowrap;animation:scroll 30s linear infinite}
+.marquee-inner span{font-family:'Syne',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:0.12em;color:var(--muted);text-transform:uppercase;padding:0 2.5rem;display:flex;align-items:center;gap:2rem}
+.marquee-inner span::after{content:'✦';color:var(--accent);font-size:0.55rem}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.section{padding:6rem 4rem}
+.section-label{font-size:0.72rem;font-weight:700;letter-spacing:0.14em;color:var(--accent);text-transform:uppercase;margin-bottom:1rem}
+h2{font-size:clamp(1.9rem,3.5vw,3.2rem);font-weight:800;letter-spacing:-0.03em;line-height:1.08;max-width:22ch;margin-bottom:3.5rem}
+
+.logos-section{padding:4rem;border-top:1px solid var(--border)}
+.logos-label{font-size:0.75rem;letter-spacing:0.1em;color:var(--muted2);text-transform:uppercase;text-align:center;margin-bottom:2.5rem}
+.logos-row{display:flex;align-items:center;justify-content:center;gap:4rem;flex-wrap:wrap}
+.logo-pill{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--muted);letter-spacing:-0.02em;opacity:0.5;transition:opacity 0.2s;cursor:default}
+.logo-pill:hover{opacity:0.85}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:1.5rem;overflow:hidden}
+.svc{background:var(--card);padding:2.25rem;transition:background 0.25s;position:relative;cursor:default}
+.svc:hover{background:#131320}
+.svc-icon{font-size:1.5rem;margin-bottom:1.5rem}
+.svc h3{font-size:1.05rem;font-weight:700;margin-bottom:0.6rem;letter-spacing:-0.01em}
+.svc p{font-size:0.875rem;color:var(--muted);line-height:1.65}
+.svc-tag{display:inline-block;margin-top:1.25rem;font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--accent);background:var(--accent-dim);padding:0.25rem 0.65rem;border-radius:0.5rem}
+
+.testimonials-section{background:var(--mid)}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.t-card{background:var(--card);border:1px solid var(--border);border-radius:1.25rem;padding:2rem;display:flex;flex-direction:column;gap:1.25rem}
+.t-stars{color:var(--accent);font-size:0.9rem;letter-spacing:0.05em}
+.t-quote{font-size:0.925rem;line-height:1.7;color:rgba(244,243,239,0.8);font-style:italic}
+.t-quote::before{content:'\201C';font-family:'Syne',sans-serif;font-size:2rem;color:var(--accent);line-height:0;vertical-align:-0.5rem;margin-right:0.25rem}
+.t-author{display:flex;align-items:center;gap:0.75rem;margin-top:auto}
+.t-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:0.7rem;font-weight:700;flex-shrink:0}
+.t-name{font-size:0.875rem;font-weight:500}
+.t-role{font-size:0.75rem;color:var(--muted);margin-top:0.1rem}
+
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;counter-reset:steps}
+.step{position:relative;padding-top:3rem}
+.step::before{counter-increment:steps;content:"0" counter(steps);font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;color:var(--accent);letter-spacing:0.1em;position:absolute;top:0}
+.step-line{height:1px;background:linear-gradient(90deg,var(--accent) 0%,transparent 100%);margin-bottom:1.5rem}
+.step h3{font-size:0.975rem;font-weight:700;margin-bottom:0.55rem}
+.step p{font-size:0.84rem;color:var(--muted);line-height:1.65}
+
+.cta-band{margin:0 4rem;border-radius:2rem;background:var(--accent);padding:5rem;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap}
+.cta-band h2{color:var(--black);margin-bottom:0;max-width:none}
+.cta-band p{color:rgba(8,8,13,0.55);margin-top:0.75rem;font-size:1rem;max-width:42ch}
+.cta-right{display:flex;flex-direction:column;align-items:flex-end;gap:1rem;flex-shrink:0}
+.btn-dark{background:var(--black);color:var(--white);font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;padding:1rem 2.5rem;border-radius:2rem;border:none;cursor:pointer;white-space:nowrap;transition:transform 0.15s}
+.btn-dark:hover{transform:scale(1.03)}
+.cta-micro{font-size:0.75rem;color:rgba(8,8,13,0.4)}
+
+footer{padding:3.5rem 4rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);margin-top:5rem;flex-wrap:wrap;gap:1.5rem}
+.footer-logo{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:-0.04em}
+.footer-logo em{color:var(--accent);font-style:normal}
+footer p{font-size:0.8rem;color:var(--muted2)}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{color:var(--muted);font-size:0.8rem;text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--white)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}.nav-links{display:none}
+  .hero,.section,.logos-section{padding-left:1.5rem;padding-right:1.5rem}
+  h1{font-size:2.6rem}
+  .services-grid{grid-template-columns:1fr}
+  .t-grid{grid-template-columns:1fr}
+  .process-steps{grid-template-columns:1fr 1fr}
+  .cta-band{margin:0 1.5rem;padding:2.5rem}
+  .cta-right{align-items:flex-start}
+  footer{padding:2.5rem 1.5rem;flex-direction:column;align-items:flex-start}
+  .hero-stats{flex-direction:column;width:100%}
+  .stat{border-right:none;border-bottom:1px solid var(--border);padding:1.25rem 1.5rem}
+  .stat:last-child{border-bottom:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Velt<em>r</em>ix</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Get a free scoping call →</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-bg"></div>
+  <div class="hero-tag"><div class="pulse"></div>Now taking projects for Q2 2026</div>
+  <h1>Your software, <span class="hl">shipped faster</span> than you think.</h1>
+  <p class="hero-sub">Veltrix is a software engineering firm for companies that can't afford to wait. We build products, platforms, and integrations — without the bloat of a large agency or the risk of an offshore team.</p>
+  <div class="hero-actions">
+    <button class="btn-p">Book a free 30-min call →</button>
+    <button class="btn-s">See our work</button>
+  </div>
+  <div class="social-mini">
+    <div class="avatars">
+      <div class="av a1">JR</div>
+      <div class="av a2">SM</div>
+      <div class="av a3">TK</div>
+      <div class="av a4">AL</div>
+      <div class="av a5">PD</div>
+    </div>
+    <div class="social-mini-text">
+      <div class="stars-sm">★★★★★</div>
+      <div>Trusted by <strong>120+ companies</strong> across Europe &amp; North America</div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">120<span>+</span></div><div class="stat-label">Projects delivered</div></div>
+    <div class="stat"><div class="stat-num">98<span>%</span></div><div class="stat-label">On-time delivery rate</div></div>
+    <div class="stat"><div class="stat-num">4.9<span>/5</span></div><div class="stat-label">Average client rating</div></div>
+    <div class="stat"><div class="stat-num">8<span>yr</span></div><div class="stat-label">In business</div></div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span>Web Applications</span><span>Cloud Architecture</span><span>API Development</span><span>Mobile Engineering</span><span>DevOps &amp; CI/CD</span><span>AI Integration</span><span>Product Strategy</span><span>UX Engineering</span><span>SaaS Platforms</span><span>Data Pipelines</span>
+    <span>Web Applications</span><span>Cloud Architecture</span><span>API Development</span><span>Mobile Engineering</span><span>DevOps &amp; CI/CD</span><span>AI Integration</span><span>Product Strategy</span><span>UX Engineering</span><span>SaaS Platforms</span><span>Data Pipelines</span>
+  </div>
+</div>
+
+<div class="logos-section">
+  <div class="logos-label">Trusted by teams at</div>
+  <div class="logos-row">
+    <div class="logo-pill">Nordic Health</div>
+    <div class="logo-pill">Looper Labs</div>
+    <div class="logo-pill">Axiom VC</div>
+    <div class="logo-pill">Pinestack</div>
+    <div class="logo-pill">Draftly</div>
+    <div class="logo-pill">Corewave</div>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="section-label">What we build</div>
+  <h2>Every layer of the product stack, handled.</h2>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-icon">⚡</div>
+      <h3>Custom Web Applications</h3>
+      <p>Full-stack platforms built around your business model — not retrofitted from templates. We work in React, Next.js, Node, Python, and whatever your stack demands.</p>
+      <div class="svc-tag">Most popular</div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">☁️</div>
+      <h3>Cloud &amp; Infrastructure</h3>
+      <p>AWS, GCP, and Azure architectures that are cost-efficient on day one and still standing when you hit 10x traffic. No over-engineering, no technical debt surprises.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">📱</div>
+      <h3>Mobile Engineering</h3>
+      <p>iOS and Android apps built in React Native or Flutter. One codebase, two platforms, no compromise on feel or performance.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">🤖</div>
+      <h3>AI &amp; Automation</h3>
+      <p>LLM-powered features, intelligent workflows, and data pipelines that cut manual overhead and give your team time back. We go beyond chatbots.</p>
+      <div class="svc-tag">Fast-growing</div>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">🔗</div>
+      <h3>API &amp; Integrations</h3>
+      <p>Connect your tools, CRMs, payment systems, and data sources into a single reliable layer. If it has an API, we can connect it.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-icon">🛠</div>
+      <h3>DevOps &amp; Reliability</h3>
+      <p>CI/CD pipelines, monitoring, alerting, and runbooks. We build the infrastructure that lets your team ship fast without waking up at 3am.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section testimonials-section" id="testimonials">
+  <div class="section-label">Client results</div>
+  <h2>Don't take our word for it.</h2>
+  <div class="t-grid">
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <div class="t-quote">Veltrix cut our time-to-launch by more than half. We went from a bloated agency relationship to a team that actually communicated, delivered, and cared about outcomes.</div>
+      <div class="t-author">
+        <div class="t-av" style="background:#1a3a2a;color:#6fcf97">JR</div>
+        <div>
+          <div class="t-name">James R.</div>
+          <div class="t-role">CTO, Nordic Health — Oslo</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <div class="t-quote">We hired Veltrix to rescue a project three other agencies had fumbled. They diagnosed the problems in a week and shipped a working product in six. Genuinely impressive.</div>
+      <div class="t-author">
+        <div class="t-av" style="background:#1a1a3a;color:#9b8fef">SM</div>
+        <div>
+          <div class="t-name">Sofia M.</div>
+          <div class="t-role">Founder, Looper Labs — Berlin</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <div class="t-quote">The AI integration they built for us saved our ops team 20 hours a week. The ROI was clear within the first month. I only wish we'd found them sooner.</div>
+      <div class="t-author">
+        <div class="t-av" style="background:#3a1a1a;color:#eb8f8f">AL</div>
+        <div>
+          <div class="t-name">Anna L.</div>
+          <div class="t-role">Head of Product, Pinestack — Amsterdam</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="section-label">How we work</div>
+  <h2>Fast by design, not by accident.</h2>
+  <div class="process-steps">
+    <div class="step">
+      <div class="step-line"></div>
+      <h3>Discovery call</h3>
+      <p>30 minutes. We listen, we ask hard questions, and we tell you honestly if we're the right fit. No pitch decks, no fluff.</p>
+    </div>
+    <div class="step">
+      <div class="step-line"></div>
+      <h3>Scoping &amp; proposal</h3>
+      <p>Within 48 hours you get a clear scope, timeline, and fixed-price quote. No surprises mid-project.</p>
+    </div>
+    <div class="step">
+      <div class="step-line"></div>
+      <h3>Build &amp; iterate</h3>
+      <p>Weekly demos, full code access, and a shared Slack channel. You see progress every step of the way.</p>
+    </div>
+    <div class="step">
+      <div class="step-line"></div>
+      <h3>Launch &amp; support</h3>
+      <p>We don't disappear at go-live. Post-launch support, monitoring, and iteration are built into every engagement.</p>
+    </div>
+  </div>
+</section>
+
+<div style="padding:2rem 0 5rem">
+  <div class="cta-band" id="contact">
+    <div>
+      <h2>Your next project deserves a team that ships.</h2>
+      <p>Book a free 30-minute scoping call. No commitment, no sales pressure — just an honest conversation about what you're building and what it would take.</p>
+    </div>
+    <div class="cta-right">
+      <button class="btn-dark">Book a free call →</button>
+      <div class="cta-micro">Usually responds within 2 business hours</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Velt<em>r</em>ix</div>
+  <p>© 2026 Veltrix Software Services. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
